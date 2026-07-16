@@ -1,0 +1,49 @@
+.player-layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 0;
+  min-height: calc(100vh - 64px);
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video-area { padding: 24px; }
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+
+  iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+}
+
+.video-info { margin-top: 16px; }
+
+.progress-text { font-size: 13px; color: #666; }
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.sidebar {
+  background: #fafafa;
+  border-left: 1px solid #eee;
+  padding: 16px;
+
+  h3 { margin-left: 8px; }
+}
+
+.active {
+  background: #e8eaf6;
+}
+
+.text-center { text-align: center; padding: 40px; }

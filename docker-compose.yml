@@ -1,0 +1,106 @@
+# NOTE: This is for LATER - once you reach the Docker phase of your DevOps journey.
+# For now, run each service locally with `mvn spring-boot:run` using the "office" profile (H2).
+#
+# When you're ready for Docker practice on your personal laptop:
+#   1. Build each service: mvn clean package -DskipTests (inside each service folder)
+#   2. Create a Dockerfile in each service folder (we'll do this together)
+#   3. Run: docker-compose up
+#
+# This file assumes each service has its own Dockerfile already built.
+
+version: '3.8'
+
+services:
+  postgres-user:
+    image: postgres:16-alpine
+    container_name: learnhub-postgres-user
+    environment:
+      POSTGRES_DB: learnhub_user
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-user-data:/var/lib/postgresql/data
+    networks:
+      - learnhub-network
+
+  postgres-course:
+    image: postgres:16-alpine
+    container_name: learnhub-postgres-course
+    environment:
+      POSTGRES_DB: learnhub_course
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-course-data:/var/lib/postgresql/data
+    networks:
+      - learnhub-network
+
+  postgres-enrollment:
+    image: postgres:16-alpine
+    container_name: learnhub-postgres-enrollment
+    environment:
+      POSTGRES_DB: learnhub_enrollment
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres-enrollment-data:/var/lib/postgresql/data
+    networks:
+      - learnhub-network
+
+  user-service:
+    build: ./user-service
+    container_name: learnhub-user-service
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: personal
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-user:5432/learnhub_user
+    depends_on:
+      - postgres-user
+    networks:
+      - learnhub-network
+
+  course-service:
+    build: ./course-service
+    container_name: learnhub-course-service
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_PROFILES_ACTIVE: personal
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-course:5432/learnhub_course
+    depends_on:
+      - postgres-course
+    networks:
+      - learnhub-network
+
+  enrollment-service:
+    build: ./enrollment-service
+    container_name: learnhub-enrollment-service
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_PROFILES_ACTIVE: personal
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-enrollment:5432/learnhub_enrollment
+      SERVICES_USER-SERVICE_URL: http://user-service:8081
+      SERVICES_COURSE-SERVICE_URL: http://course-service:8082
+    depends_on:
+      - postgres-enrollment
+      - user-service
+      - course-service
+    networks:
+      - learnhub-network
+
+networks:
+  learnhub-network:
+    driver: bridge
+
+volumes:
+  postgres-user-data:
+  postgres-course-data:
+  postgres-enrollment-data:

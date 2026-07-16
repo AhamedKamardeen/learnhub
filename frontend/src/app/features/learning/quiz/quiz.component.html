@@ -1,0 +1,44 @@
+<div class="page-container quiz-container" *ngIf="!loading">
+
+  <ng-container *ngIf="!result">
+    <h1>Course Quiz</h1>
+    <p class="subtitle">Answer all questions and submit — 70% needed to pass.</p>
+
+    <mat-card *ngFor="let q of questions; let i = index" class="question-card">
+      <mat-card-content>
+        <h3>{{ i + 1 }}. {{ q.questionText }}</h3>
+        <mat-radio-group [(ngModel)]="answers[q.id]">
+          <mat-radio-button value="A" class="option">{{ q.optionA }}</mat-radio-button>
+          <mat-radio-button value="B" class="option">{{ q.optionB }}</mat-radio-button>
+          <mat-radio-button value="C" class="option">{{ q.optionC }}</mat-radio-button>
+          <mat-radio-button value="D" class="option">{{ q.optionD }}</mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <button mat-raised-button color="primary" [disabled]="!allAnswered || submitting" (click)="submitQuiz()">
+      {{ submitting ? 'Submitting...' : 'Submit Quiz' }}
+    </button>
+  </ng-container>
+
+  <mat-card class="result-card" *ngIf="result">
+    <mat-card-content class="text-center">
+      <mat-icon class="result-icon" [class.pass]="result.passed" [class.fail]="!result.passed">
+        {{ result.passed ? 'check_circle' : 'cancel' }}
+      </mat-icon>
+      <h2>{{ result.passed ? 'Congratulations!' : 'Not quite there' }}</h2>
+      <p class="score">Score: {{ result.score }}%</p>
+      <p *ngIf="result.passed">You've completed this course. Your certificate is ready.</p>
+      <p *ngIf="!result.passed">You need 70% to pass. Review the lessons and try again.</p>
+
+      <button mat-raised-button color="accent" *ngIf="result.passed" (click)="goToCertificate()">
+        Get Certificate
+      </button>
+      <button mat-raised-button *ngIf="!result.passed" (click)="retry()">
+        Try Again
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="page-container text-center" *ngIf="loading">Loading quiz...</div>

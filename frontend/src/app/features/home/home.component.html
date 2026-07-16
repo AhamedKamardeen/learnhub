@@ -1,0 +1,33 @@
+<section class="hero">
+  <h1>Learn new skills, at your own pace</h1>
+  <p>Courses built by instructors, tracked automatically, certified on completion.</p>
+  <a mat-raised-button color="accent" routerLink="/courses">Explore Courses</a>
+</section>
+
+<div class="page-container">
+  <h2>Featured Courses</h2>
+
+  <div *ngIf="loading" class="text-center mt-16">Loading courses...</div>
+
+  <div *ngIf="!loading && featuredCourses.length === 0" class="text-center mt-16">
+    No courses yet — be the first instructor to add one!
+  </div>
+
+  <div class="course-grid" *ngIf="!loading">
+    <mat-card *ngFor="let course of featuredCourses" [routerLink]="['/courses', course.id]" class="course-card">
+      <div class="thumbnail" [style.background-image]="course.thumbnailUrl ? 'url(' + course.thumbnailUrl + ')' : ''">
+        <mat-icon *ngIf="!course.thumbnailUrl">school</mat-icon>
+      </div>
+      <mat-card-content>
+        <mat-chip-set>
+          <mat-chip *ngIf="course.category">{{ course.category }}</mat-chip>
+        </mat-chip-set>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description | slice:0:90 }}{{ course.description.length > 90 ? '...' : '' }}</p>
+        <span class="lesson-count">
+          <mat-icon inline="true">play_circle</mat-icon> {{ course.lessonCount }} lessons
+        </span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

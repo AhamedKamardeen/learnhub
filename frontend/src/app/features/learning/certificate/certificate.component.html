@@ -1,0 +1,24 @@
+<div class="page-container text-center" *ngIf="!loading && enrollment">
+  <mat-card class="cert-card">
+    <mat-card-content>
+      <mat-icon class="cert-icon">workspace_premium</mat-icon>
+      <h1>Certificate Ready</h1>
+      <p>{{ enrollment.courseTitle }}</p>
+      <p class="status" *ngIf="enrollment.status !== 'COMPLETED'">
+        This course isn't marked completed yet — pass the quiz first.
+      </p>
+
+      <button mat-raised-button color="primary"
+              (click)="download()"
+              [disabled]="downloading || enrollment.status !== 'COMPLETED'">
+        {{ downloading ? 'Preparing...' : 'Download Certificate (PDF)' }}
+      </button>
+
+      <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <a mat-button routerLink="/my-learning" class="mt-16">Back to My Learning</a>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="page-container text-center" *ngIf="loading">Loading...</div>

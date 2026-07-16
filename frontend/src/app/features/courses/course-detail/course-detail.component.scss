@@ -1,0 +1,32 @@
+.detail-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.description { color: #555; line-height: 1.6; }
+
+.enroll-card {
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.thumbnail {
+  height: 160px;
+  background-color: #e8eaf6;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon { font-size: 48px; width: 48px; height: 48px; color: #7986cb; }
+}
+
+.full-width { width: 100%; margin-top: 12px; }
+.text-center { text-align: center; margin-top: 24px; }

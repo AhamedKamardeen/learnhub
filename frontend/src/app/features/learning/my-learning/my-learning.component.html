@@ -1,0 +1,36 @@
+<div class="page-container">
+  <h1>My Learning</h1>
+
+  <div *ngIf="loading" class="text-center mt-16">Loading...</div>
+
+  <div *ngIf="!loading && enrollments.length === 0" class="text-center mt-16">
+    <p>You haven't enrolled in any courses yet.</p>
+    <a mat-raised-button color="primary" routerLink="/courses">Browse Courses</a>
+  </div>
+
+  <div class="enrollment-grid" *ngIf="!loading">
+    <mat-card *ngFor="let e of enrollments">
+      <mat-card-content>
+        <mat-chip-set>
+          <mat-chip [class]="e.status === 'COMPLETED' ? 'chip-completed' : 'chip-progress'">
+            {{ e.status === 'COMPLETED' ? 'Completed' : 'In Progress' }}
+          </mat-chip>
+        </mat-chip-set>
+
+        <h3>{{ e.courseTitle }}</h3>
+
+        <mat-progress-bar mode="determinate" [value]="e.progressPercent"></mat-progress-bar>
+        <p class="progress-text">{{ e.completedLessons }} / {{ e.totalLessons }} lessons ({{ e.progressPercent }}%)</p>
+
+        <div class="actions">
+          <a mat-raised-button color="primary" [routerLink]="['/learn', e.id]">
+            {{ e.status === 'COMPLETED' ? 'Review' : 'Continue' }}
+          </a>
+          <a mat-button *ngIf="e.status === 'COMPLETED'" [routerLink]="['/certificate', e.id]">
+            View Certificate
+          </a>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

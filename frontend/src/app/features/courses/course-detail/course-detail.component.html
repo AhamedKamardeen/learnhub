@@ -1,0 +1,36 @@
+<div class="page-container" *ngIf="!loading && course">
+  <div class="detail-grid">
+    <div class="main-info">
+      <mat-chip-set>
+        <mat-chip *ngIf="course.category">{{ course.category }}</mat-chip>
+      </mat-chip-set>
+
+      <h1>{{ course.title }}</h1>
+      <p class="description">{{ course.description }}</p>
+
+      <h2>Lessons ({{ course.lessonCount }})</h2>
+      <mat-list>
+        <mat-list-item *ngFor="let lesson of course.lessons">
+          <mat-icon matListItemIcon>play_circle_outline</mat-icon>
+          <span matListItemTitle>{{ lesson.title }}</span>
+          <span matListItemLine *ngIf="lesson.durationSeconds">{{ formatDuration(lesson.durationSeconds) }}</span>
+        </mat-list-item>
+      </mat-list>
+    </div>
+
+    <mat-card class="enroll-card">
+      <div class="thumbnail" [style.background-image]="course.thumbnailUrl ? 'url(' + course.thumbnailUrl + ')' : ''">
+        <mat-icon *ngIf="!course.thumbnailUrl">school</mat-icon>
+      </div>
+      <mat-card-content>
+        <p><mat-icon inline="true">play_circle</mat-icon> {{ course.lessonCount }} lessons</p>
+        <button mat-raised-button color="primary" class="full-width" (click)="enroll()" [disabled]="enrolling">
+          {{ enrolling ? 'Enrolling...' : 'Enroll Now — Free' }}
+        </button>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div class="page-container text-center" *ngIf="loading">Loading course...</div>
+<div class="page-container text-center" *ngIf="!loading && !course">Course not found.</div>

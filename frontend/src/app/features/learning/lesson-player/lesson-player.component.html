@@ -1,0 +1,36 @@
+<div class="player-layout" *ngIf="!loading && course && enrollment">
+  <div class="video-area">
+    <div class="video-wrapper" *ngIf="activeVideoUrl">
+      <iframe [src]="activeVideoUrl" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div class="video-info">
+      <h2>{{ activeLesson?.title }}</h2>
+      <mat-progress-bar mode="determinate" [value]="enrollment.progressPercent"></mat-progress-bar>
+      <p class="progress-text">{{ enrollment.completedLessons }}/{{ enrollment.totalLessons }} lessons complete</p>
+
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="markComplete()" [disabled]="marking">
+          {{ marking ? 'Saving...' : 'Mark as Complete' }}
+        </button>
+        <button mat-raised-button color="accent" *ngIf="allLessonsWatched" (click)="goToQuiz()">
+          Take Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h3>Lessons</h3>
+    <mat-nav-list>
+      <a mat-list-item *ngFor="let lesson of course.lessons"
+         (click)="selectLesson(lesson)"
+         [class.active]="activeLesson?.id === lesson.id">
+        <mat-icon matListItemIcon>play_circle_outline</mat-icon>
+        <span matListItemTitle>{{ lesson.title }}</span>
+      </a>
+    </mat-nav-list>
+  </div>
+</div>
+
+<div class="page-container text-center" *ngIf="loading">Loading lesson...</div>

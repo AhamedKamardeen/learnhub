@@ -1,0 +1,30 @@
+.cert-card {
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 32px;
+}
+
+.cert-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #f9a825;
+}
+
+.status {
+  color: #ef6c00;
+  font-size: 14px;
+}
+
+.error-text {
+  color: #d32f2f;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.mt-16 {
+  display: block;
+  margin-top: 16px;
+}
+
+.text-center { text-align: center; }

@@ -1,0 +1,33 @@
+<mat-toolbar color="primary">
+  <a routerLink="/" class="brand">
+    <mat-icon>school</mat-icon>
+    <span>LearnHub</span>
+  </a>
+
+  <a mat-button routerLink="/courses">Browse Courses</a>
+
+  <ng-container *ngIf="auth.isLoggedIn()">
+    <a mat-button routerLink="/my-learning">My Learning</a>
+    <a mat-button *ngIf="auth.isInstructor()" routerLink="/instructor">Instructor</a>
+  </ng-container>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="!auth.isLoggedIn(); else loggedIn">
+    <a mat-button routerLink="/login">Login</a>
+    <a mat-raised-button color="accent" routerLink="/register">Sign Up</a>
+  </ng-container>
+
+  <ng-template #loggedIn>
+    <button mat-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+      {{ auth.currentUser()?.name }}
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Logout</span>
+      </button>
+    </mat-menu>
+  </ng-template>
+</mat-toolbar>

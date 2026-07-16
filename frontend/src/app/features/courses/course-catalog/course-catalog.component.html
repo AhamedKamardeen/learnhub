@@ -1,0 +1,42 @@
+<div class="page-container">
+  <h1>Browse Courses</h1>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search courses</mat-label>
+      <input matInput [(ngModel)]="searchTerm" (keyup.enter)="onSearch()" placeholder="e.g. Kubernetes">
+      <button mat-icon-button matSuffix (click)="onSearch()">
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-chip-listbox>
+      <mat-chip-option *ngFor="let cat of categories"
+                        [selected]="selectedCategory === cat"
+                        (click)="selectCategory(cat)">
+        {{ cat }}
+      </mat-chip-option>
+    </mat-chip-listbox>
+  </div>
+
+  <div *ngIf="loading" class="text-center mt-16">Loading...</div>
+  <div *ngIf="!loading && courses.length === 0" class="text-center mt-16">No courses found.</div>
+
+  <div class="course-grid" *ngIf="!loading">
+    <mat-card *ngFor="let course of courses" [routerLink]="['/courses', course.id]" class="course-card">
+      <div class="thumbnail" [style.background-image]="course.thumbnailUrl ? 'url(' + course.thumbnailUrl + ')' : ''">
+        <mat-icon *ngIf="!course.thumbnailUrl">school</mat-icon>
+      </div>
+      <mat-card-content>
+        <mat-chip-set>
+          <mat-chip *ngIf="course.category">{{ course.category }}</mat-chip>
+        </mat-chip-set>
+        <h3>{{ course.title }}</h3>
+        <p>{{ course.description | slice:0:90 }}{{ course.description.length > 90 ? '...' : '' }}</p>
+        <span class="lesson-count">
+          <mat-icon inline="true">play_circle</mat-icon> {{ course.lessonCount }} lessons
+        </span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

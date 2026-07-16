@@ -1,0 +1,44 @@
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.search-field { max-width: 400px; }
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.course-card {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  &:hover { transform: translateY(-4px); }
+}
+
+.thumbnail {
+  height: 140px;
+  background-color: #e8eaf6;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-icon { font-size: 48px; width: 48px; height: 48px; color: #7986cb; }
+}
+
+.lesson-count {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #666;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.text-center { text-align: center; }
+.mt-16 { margin-top: 16px; }

@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "LearnHub API",
+    "description": "Test collection for User, Course, and Enrollment services",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "userServiceUrl", "value": "http://localhost:8081" },
+    { "key": "courseServiceUrl", "value": "http://localhost:8082" },
+    { "key": "enrollmentServiceUrl", "value": "http://localhost:8083" },
+    { "key": "instructorToken", "value": "" },
+    { "key": "studentToken", "value": "" },
+    { "key": "courseId", "value": "" },
+    { "key": "lessonId", "value": "" },
+    { "key": "enrollmentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Instructor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{userServiceUrl}}/api/users/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ahamed Instructor\",\n  \"email\": \"instructor@learnhub.com\",\n  \"password\": \"Password123\",\n  \"role\": \"INSTRUCTOR\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Login Instructor",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{userServiceUrl}}/api/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"instructor@learnhub.com\",\n  \"password\": \"Password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Register Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{userServiceUrl}}/api/users/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ahamed Student\",\n  \"email\": \"student@learnhub.com\",\n  \"password\": \"Password123\",\n  \"role\": \"STUDENT\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Login Student",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{userServiceUrl}}/api/users/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"student@learnhub.com\",\n  \"password\": \"Password123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Create Course (as Instructor)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+        ],
+        "url": "{{courseServiceUrl}}/api/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Kubernetes for Beginners\",\n  \"description\": \"Learn K8s from scratch\",\n  \"category\": \"DevOps\",\n  \"thumbnailUrl\": \"\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Add Lesson (paste YouTube URL)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+        ],
+        "url": "{{courseServiceUrl}}/api/courses/{{courseId}}/lessons",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Intro to Kubernetes\",\n  \"youtubeUrl\": \"https://www.youtube.com/watch?v=X48VuDVv0do\",\n  \"sequenceOrder\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "7. Add Quiz Question",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{instructorToken}}" }
+        ],
+        "url": "{{courseServiceUrl}}/api/courses/{{courseId}}/quiz",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"questionText\": \"What is a Pod in Kubernetes?\",\n  \"optionA\": \"A container\",\n  \"optionB\": \"The smallest deployable unit\",\n  \"optionC\": \"A node\",\n  \"optionD\": \"A cluster\",\n  \"correctOption\": \"B\"\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Enroll in Course (as Student)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "url": "{{enrollmentServiceUrl}}/api/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"courseId\": {{courseId}}\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Mark Lesson Complete",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{enrollmentServiceUrl}}/api/enrollments/{{enrollmentId}}/lessons/{{lessonId}}/complete"
+      }
+    },
+    {
+      "name": "10. Submit Quiz",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{studentToken}}" }
+        ],
+        "url": "{{enrollmentServiceUrl}}/api/enrollments/{{enrollmentId}}/quiz/submit",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"answers\": [\n    { \"questionId\": 1, \"selectedOption\": \"B\" }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "11. Download Certificate",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{studentToken}}" }],
+        "url": "{{enrollmentServiceUrl}}/api/enrollments/{{enrollmentId}}/certificate"
+      }
+    }
+  ]
+}
